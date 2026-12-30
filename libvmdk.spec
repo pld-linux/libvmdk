@@ -23,13 +23,13 @@
 Summary:	Library to access the VMware Virtual Disk (VMDK) format
 Summary(pl.UTF-8):	Biblioteka dostępu do formatu VMware Virtual Disk (VMDK)
 Name:		libvmdk
-Version:	20240510
-Release:	2
+Version:	20260714
+Release:	1
 License:	LGPL v3+
 Group:		Libraries
 #Source0Download: https://github.com/libyal/libvmdk/releases
 Source0:	https://github.com/libyal/libvmdk/releases/download/%{version}/%{name}-alpha-%{version}.tar.gz
-# Source0-md5:	7a305fae6be6aeabd82cdf84b48c5a0c
+# Source0-md5:	db3cfd4223c01bb78408128f0bc1b629
 URL:		https://github.com/libyal/libvmdk/
 BuildRequires:	autoconf >= 2.71
 BuildRequires:	automake >= 1.6
@@ -50,22 +50,22 @@ BuildRequires:	libfvalue-devel >= %{libfvalue_ver}
 BuildRequires:	libfuse3-devel >= 3.0
 BuildRequires:	libuna-devel >= %{libuna_ver}
 BuildRequires:	libtool >= 2:2
-%{?with_python3:BuildRequires:	python3-devel >= 1:3.2}
+%{?with_python3:BuildRequires:	python3-devel >= 1:3.10}
 BuildRequires:	zlib-devel >= 1.2.5
-Requires:	libbfio >= %{libbfio_ver}
-Requires:	libcdata >= %{libcdata_ver}
-Requires:	libcerror >= %{libcerror_ver}
-Requires:	libcfile >= %{libcfile_ver}
-Requires:	libclocale >= %{libclocale_ver}
-Requires:	libcnotify >= %{libcnotify_ver}
-Requires:	libcpath >= %{libcpath_ver}
-Requires:	libcsplit >= %{libcsplit_ver}
-Requires:	libcthreads >= %{libcthreads_ver}
-Requires:	libfcache >= %{libfcache_ver}
-Requires:	libfdata >= %{libfdata_ver}
-Requires:	libfvalue >= %{libfvalue_ver}
-Requires:	libuna >= %{libuna_ver}
-Requires:	zlib >= 1.2.5
+Requires:	libbfio%{?_isa} >= %{libbfio_ver}
+Requires:	libcdata%{?_isa} >= %{libcdata_ver}
+Requires:	libcerror%{?_isa} >= %{libcerror_ver}
+Requires:	libcfile%{?_isa} >= %{libcfile_ver}
+Requires:	libclocale%{?_isa} >= %{libclocale_ver}
+Requires:	libcnotify%{?_isa} >= %{libcnotify_ver}
+Requires:	libcpath%{?_isa} >= %{libcpath_ver}
+Requires:	libcsplit%{?_isa} >= %{libcsplit_ver}
+Requires:	libcthreads%{?_isa} >= %{libcthreads_ver}
+Requires:	libfcache%{?_isa} >= %{libfcache_ver}
+Requires:	libfdata%{?_isa} >= %{libfdata_ver}
+Requires:	libfvalue%{?_isa} >= %{libfvalue_ver}
+Requires:	libuna%{?_isa} >= %{libuna_ver}
+Requires:	zlib%{?_isa} >= 1.2.5
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
 %description
@@ -118,21 +118,21 @@ W trakcie implementacji:
 Summary:	Header files for libvmdk library
 Summary(pl.UTF-8):	Pliki nagłówkowe biblioteki libvmdk
 Group:		Development/Libraries
-Requires:	%{name} = %{version}-%{release}
-Requires:	libbfio-devel >= %{libbfio_ver}
-Requires:	libcdata-devel >= %{libcdata_ver}
-Requires:	libcerror-devel >= %{libcerror_ver}
-Requires:	libcfile-devel >= %{libcfile_ver}
-Requires:	libclocale-devel >= %{libclocale_ver}
-Requires:	libcnotify-devel >= %{libcnotify_ver}
-Requires:	libcpath-devel >= %{libcpath_ver}
-Requires:	libcsplit-devel >= %{libcsplit_ver}
-Requires:	libcthreads-devel >= %{libcthreads_ver}
-Requires:	libfcache-devel >= %{libfcache_ver}
-Requires:	libfdata-devel >= %{libfdata_ver}
-Requires:	libfvalue-devel >= %{libfvalue_ver}
-Requires:	libuna-devel >= %{libuna_ver}
-Requires:	zlib-devel >= 1.2.5
+Requires:	%{name}%{?_isa} = %{version}-%{release}
+Requires:	libbfio-devel%{?_isa} >= %{libbfio_ver}
+Requires:	libcdata-devel%{?_isa} >= %{libcdata_ver}
+Requires:	libcerror-devel%{?_isa} >= %{libcerror_ver}
+Requires:	libcfile-devel%{?_isa} >= %{libcfile_ver}
+Requires:	libclocale-devel%{?_isa} >= %{libclocale_ver}
+Requires:	libcnotify-devel%{?_isa} >= %{libcnotify_ver}
+Requires:	libcpath-devel%{?_isa} >= %{libcpath_ver}
+Requires:	libcsplit-devel%{?_isa} >= %{libcsplit_ver}
+Requires:	libcthreads-devel%{?_isa} >= %{libcthreads_ver}
+Requires:	libfcache-devel%{?_isa} >= %{libfcache_ver}
+Requires:	libfdata-devel%{?_isa} >= %{libfdata_ver}
+Requires:	libfvalue-devel%{?_isa} >= %{libfvalue_ver}
+Requires:	libuna-devel%{?_isa} >= %{libuna_ver}
+Requires:	zlib-devel%{?_isa} >= 1.2.5
 
 %description devel
 Header files for libvmdk library.
@@ -144,7 +144,7 @@ Pliki nagłówkowe biblioteki libvmdk.
 Summary:	Static libvmdk library
 Summary(pl.UTF-8):	Statyczna biblioteka libvmdk
 Group:		Development/Libraries
-Requires:	%{name}-devel = %{version}-%{release}
+Requires:	%{name}-devel%{?_isa} = %{version}-%{release}
 
 %description static
 Static libvmdk library.
@@ -156,8 +156,8 @@ Statyczna biblioteka libvmdk.
 Summary:	Tools to support the VMware Virtual Disk (VMDK) format
 Summary(pl.UTF-8):	Narzędzia obsługujące format VMware Virtual Disk (VMDK)
 Group:		Applications/File
-Requires:	%{name} = %{version}-%{release}
-Requires:	libfuse3 >= 3.0
+Requires:	%{name}%{?_isa} = %{version}-%{release}
+Requires:	libfuse3%{?_isa} >= 3.0
 
 %description tools
 Tools to support the VMware Virtual Disk (VMDK) format.
@@ -169,7 +169,7 @@ Narzędzia obsługujące format VMware Virtual Disk (VMDK).
 Summary:	Python 3 bindings for libvmdk library
 Summary(pl.UTF-8):	Wiązania Pythona 3 do biblioteki libvmdk
 Group:		Libraries/Python
-Requires:	%{name} = %{version}-%{release}
+Requires:	%{name}%{?_isa} = %{version}-%{release}
 
 %description -n python3-pyvmdk
 Python 3 bindings for libvmdk library.
@@ -183,11 +183,12 @@ Wiązania Pythona 3 do biblioteki libvmdk.
 %build
 %{__gettextize}
 %{__libtoolize}
-%{__aclocal}
+%{__aclocal} -I m4
 %{__autoconf}
 %{__autoheader}
 %{__automake}
 %configure \
+	PYTHON=%{__python3} \
 	PYTHON_VERSION=3 \
 	%{?with_python3:--enable-python}
 %{__make}
@@ -214,12 +215,12 @@ rm -rf $RPM_BUILD_ROOT
 %files
 %defattr(644,root,root,755)
 %doc AUTHORS ChangeLog README
-%attr(755,root,root) %{_libdir}/libvmdk.so.*.*.*
-%attr(755,root,root) %ghost %{_libdir}/libvmdk.so.1
+%{_libdir}/libvmdk.so.*.*.*
+%ghost %{_libdir}/libvmdk.so.1
 
 %files devel
 %defattr(644,root,root,755)
-%attr(755,root,root) %{_libdir}/libvmdk.so
+%{_libdir}/libvmdk.so
 %{_includedir}/libvmdk
 %{_includedir}/libvmdk.h
 %{_pkgconfigdir}/libvmdk.pc
@@ -234,9 +235,10 @@ rm -rf $RPM_BUILD_ROOT
 %attr(755,root,root) %{_bindir}/vmdkinfo
 %attr(755,root,root) %{_bindir}/vmdkmount
 %{_mandir}/man1/vmdkinfo.1*
+%{_mandir}/man1/vmdkmount.1*
 
 %if %{with python3}
 %files -n python3-pyvmdk
 %defattr(644,root,root,755)
-%attr(755,root,root) %{py3_sitedir}/pyvmdk.so
+%{py3_sitedir}/pyvmdk.cpython-*.so
 %endif
